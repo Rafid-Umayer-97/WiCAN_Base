@@ -35,21 +35,5 @@ Even in simulation, we strictly adhere to the physical frequency plan to ensure 
 
 **Objective:** Create a "Digital Twin" of the PHY layer using pure Python GNU Radio scripts, removing the dependency on XML `.grc` files and physical SDR hardware.
 
-### Current Blocker
-The previous hardware implementation failed to synchronize reliably because the TX stream lacked a Preamble and Access Code. The virtual implementation **must** solve this.
-
-### Instructions 
-If you are working on this repository, please execute the following:
-
-1.  **Ignore `.grc` files:** Do not edit existing XML flowgraphs.
-2.  **Create `simulation/sim_wican.py`:**
-    * Implement a pure Python GNU Radio top block.
-    * **TX Chain:** ZMQ SUB Source $\to$ **Packet Encoder** (Add Access Code) $\to$ OOK Modulation.
-    * **Channel:** Add a `channel_model` block (configurable noise/freq offset).
-    * **RX Chain:** Frequency Filter $\to$ Energy Detect $\to$ **Packet Decoder** (Sync to Access Code) $\to$ ZMQ PUSH Sink.
-    * **Timing:** You **MUST** include a `Throttle` block to sync simulation speed to real-time.
-3.  **Create `run_sim.py`:**
-    * A script to launch `sim_wican.py` as a subprocess, then start `app/run_loop.py`.
-
 ## Repository Structure
 /wican ├── /app # Python Application Logic │ ├── run_loop.py │ └── can_utils.py ├── /grc # Legacy Hardware Flowgraphs (Reference Only) ├── /simulation # NEW: Virtual PHY Implementation └── requirements.txt
